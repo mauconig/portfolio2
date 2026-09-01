@@ -414,8 +414,9 @@ h2{
 .showcase-card{ cursor:pointer; transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .showcase-card:hover{ transform:translateY(-5px); border-color:oklch(0.55 0.21 257 / .45); box-shadow:0 18px 38px oklch(0.25 0.05 262 / .12); }
 .showcase-card:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
-.showcase-visual{ height:220px; padding:20px; background:var(--wash); overflow:hidden; }
+.showcase-visual{ position:relative; height:220px; padding:20px; background:var(--wash); overflow:hidden; }
 .showcase-project-image{ width:100%; height:100%; object-fit:cover; object-position:center top; border-radius:12px; box-shadow:0 12px 22px oklch(0.25 0.05 262 / 0.12); }
+.project-badge{ position:absolute; top:30px; left:30px; z-index:2; padding:7px 10px; border:1px solid oklch(1 0 0 / .28); border-radius:999px; background:var(--accent); color:var(--surface); font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.02em; box-shadow:0 8px 18px oklch(0.25 0.05 262 / .2); pointer-events:none; }
 .showcase-card:nth-child(2) .showcase-visual{ background:oklch(0.95 0.025 150); }
 .showcase-card:nth-child(3) .showcase-visual{ background:oklch(0.95 0.025 55); }
 .showcase-window{ height:100%; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; box-shadow:0 12px 22px oklch(0.25 0.05 262 / 0.08); }
@@ -446,12 +447,15 @@ h2{
 .project-modal-close{ position:absolute; top:18px; right:18px; width:36px; height:36px; border:1px solid var(--border); border-radius:50%; background:var(--surface); color:var(--fg); font-size:24px; line-height:1; }
 .project-modal-close:hover{ background:var(--ink); color:var(--paper); }
 .project-modal-kicker{ font-family:var(--font-mono); color:var(--accent-strong); font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
-.project-modal h2{ margin:12px 48px 12px 0; }
+.project-modal-title-row{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:12px 48px 12px 0; }
+.project-modal-title-row h2{ margin:0; }
+.project-modal-badge{ padding:6px 9px; border-radius:999px; background:var(--accent); color:var(--surface); font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.02em; }
 .project-modal-lead{ max-width:680px; color:var(--muted); font-size:16px; line-height:1.65; }
 .project-modal-details{ display:grid; grid-template-columns:1.1fr .9fr; gap:32px; margin-top:30px; padding-top:26px; border-top:1px solid var(--border); }
 .project-modal-details h3{ font-size:14px; margin-bottom:10px; }
 .project-modal-details p{ color:var(--muted); font-size:14px; line-height:1.65; }
 .project-modal-link{ display:inline-flex; margin-top:16px; color:var(--accent-strong); font-size:14px; font-weight:600; }
+.project-modal-link + .project-modal-link{ margin-left:16px; }
 .project-modal-link:hover{ color:var(--ink); text-decoration:underline; }
 .project-modal-stack{ display:flex; flex-wrap:wrap; align-content:flex-start; gap:7px; }
 .project-modal-stack span{ padding:7px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent-strong); font-family:var(--font-mono); font-size:10px; }
@@ -976,6 +980,9 @@ h2{
       <div class="pc-block" data-od-id="stack-block">
         <h3>CORE STACK</h3>
         <div class="chips">
+          <span class="chip">Claude Code</span>
+          <span class="chip">Codex</span>
+          <span class="chip">TypeScript</span>
           <span class="chip">PHP</span>
           <span class="chip">Java</span>
           <span class="chip">React.js</span>
@@ -1188,11 +1195,54 @@ h2{
       <article class="showcase-card reveal" data-project="miflota" tabindex="0" role="button" aria-haspopup="dialog" data-od-id="project-miflota" style="transition-delay:0.16s">
         <div class="showcase-visual">
           <img class="showcase-project-image" src="miflota/image1.png" alt="MiFlota fleet dashboard screenshot">
+          <span class="project-badge">Built for a client</span>
         </div>
         <div class="showcase-card-body">
           <h3>MiFlota</h3>
           <p>Fleet management system for vehicles, drivers, payments, expenses, maintenance alerts, receipts, and operational reports.</p>
           <div class="showcase-tags"><span>React</span><span>TypeScript</span><span>Fastify</span><span>SQLite</span></div>
+        </div>
+      </article>
+      <article class="showcase-card reveal" data-project="pictogether" tabindex="0" role="button" aria-haspopup="dialog" data-od-id="project-pictogether" style="transition-delay:0.24s">
+        <div class="showcase-visual">
+          <img class="showcase-project-image" src="pictogether/Untitled.jpg" alt="PicTogether website screenshot">
+        </div>
+        <div class="showcase-card-body">
+          <h3>PicTogether</h3>
+          <p>Shared photo experience for collecting memories, milestones, and meaningful moments together.</p>
+          <div class="showcase-tags"><span>React Native</span><span>Expo</span><span>FastAPI</span><span>PostgreSQL</span></div>
+        </div>
+      </article>
+      <article class="showcase-card reveal" data-project="curriculai" tabindex="0" role="button" aria-haspopup="dialog" data-od-id="project-curriculai" style="transition-delay:0.32s">
+        <div class="showcase-visual">
+          <div class="showcase-window">
+            <div class="showcase-window-bar"><i></i><i></i><i></i><span class="showcase-window-title">curriculai · editor</span></div>
+            <div class="showcase-dashboard">
+              <div class="showcase-sidebar"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="showcase-main"><h4>Resume editor</h4><div class="showcase-stat-row"><i class="showcase-stat"></i><i class="showcase-stat"></i><i class="showcase-stat"></i></div><div class="showcase-chart"></div><div class="showcase-list"><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-card-body">
+          <h3>CurriculAI</h3>
+          <p>AI-assisted resume builder with guided editing, improvement suggestions, templates, PDF export, and saved resumes.</p>
+          <div class="showcase-tags"><span>React</span><span>Vite</span><span>Express</span><span>SQLite</span></div>
+        </div>
+      </article>
+      <article class="showcase-card reveal" data-project="discordbot" tabindex="0" role="button" aria-haspopup="dialog" data-od-id="project-discordbot" style="transition-delay:0.4s">
+        <div class="showcase-visual">
+          <div class="showcase-window">
+            <div class="showcase-window-bar"><i></i><i></i><i></i><span class="showcase-window-title">maubot · sociogram</span></div>
+            <div class="showcase-dashboard">
+              <div class="showcase-sidebar"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="showcase-main"><h4>Community graph</h4><div class="showcase-stat-row"><i class="showcase-stat"></i><i class="showcase-stat"></i><i class="showcase-stat"></i></div><div class="showcase-chart"></div><div class="showcase-list"><i></i><i></i><i></i></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-card-body">
+          <h3>Maubot</h3>
+          <p>AI-powered Discord bot that learns community context, tracks relationships, and renders social graphs.</p>
+          <div class="showcase-tags"><span>Python</span><span>discord.py</span><span>Neo4j</span><span>LLM</span></div>
         </div>
       </article>
     </div>
@@ -1219,11 +1269,14 @@ h2{
   <div class="project-modal-panel" role="document">
     <button class="project-modal-close" type="button" aria-label="Close project details">×</button>
     <span class="project-modal-kicker" id="project-modal-kicker">Selected project</span>
-    <h2 id="project-modal-title"></h2>
+    <div class="project-modal-title-row">
+      <h2 id="project-modal-title"></h2>
+      <span class="project-modal-badge" id="project-modal-badge" hidden>Built for a client</span>
+    </div>
     <p class="project-modal-lead" id="project-modal-lead"></p>
     <div class="project-modal-details">
       <div><h3>What I built</h3><p id="project-modal-description"></p></div>
-      <div><h3>Technology</h3><div class="project-modal-stack" id="project-modal-stack"></div><a class="project-modal-link" id="project-modal-github" href="https://github.com/mauconig" target="_blank" rel="noreferrer">View source on GitHub ↗</a></div>
+      <div><h3>Technology</h3><div class="project-modal-stack" id="project-modal-stack"></div><a class="project-modal-link" id="project-modal-github" href="https://github.com/mauconig" target="_blank" rel="noreferrer">View source on GitHub ↗</a><a class="project-modal-link" id="project-modal-website" href="https://pictogether.app" target="_blank" rel="noreferrer" hidden>Visit website ↗</a></div>
     </div>
     <div class="project-gallery" id="project-gallery" hidden></div>
   </div>
@@ -1280,11 +1333,38 @@ h2{
     miflota: {
       kicker: "Fleet management platform",
       title: "MiFlota",
+      clientProject: true,
       lead: "A multi-client platform for owners, administrators, and drivers to manage vehicles and day-to-day fleet operations.",
       description: "I built the product across its web, mobile, and backend surfaces: fleet dashboards, vehicle and driver management, payments, expenses, maintenance alerts, receipts, reports, authentication, and role-based workflows. The platform includes separate owner and driver experiences backed by a shared API.",
       stack: ["React", "TypeScript", "Vite", "Expo", "Fastify", "SQLite"],
       github: "https://github.com/mauconig/MiFlota",
       gallery: ["miflota/image1.png", "miflota/image2.png", "miflota/image3.png", "miflota/image4.png", "miflota/image5.png", "miflota/image6.png", "miflota/image7.png", "miflota/image8.png"]
+    },
+    pictogether: {
+      kicker: "Shared photo experience",
+      title: "PicTogether",
+      lead: "A shared space for collecting memories, milestones, and meaningful moments together.",
+      description: "I built a cross-platform social experience centered on shared photos and memories, with authenticated users, collaborative content, and a polished mobile-first interface for keeping important moments together.",
+      stack: ["React Native", "Expo", "Expo Router", "FastAPI", "PostgreSQL", "Cloudflare R2"],
+      github: "https://github.com/mauconig/Duetto",
+      website: "https://pictogether.app",
+      gallery: ["pictogether/Untitled.jpg", "pictogether/Untitled2.jpg", "pictogether/Untitled3.jpg", "pictogether/Untitled4.jpg", "pictogether/Untitled5.jpg"]
+    },
+    curriculai: {
+      kicker: "AI-assisted resume builder",
+      title: "CurriculAI",
+      lead: "A web application for creating, improving, saving, and exporting professional resumes with AI assistance.",
+      description: "I built the resume workflow from landing page and Google authentication through guided editing, AI improvement suggestions, multiple templates, cloud persistence, PDF generation, and export. The application is split into a React frontend and Node.js backend with SQLite storage.",
+      stack: ["React", "Vite", "Node.js", "Express", "SQLite", "Groq API"],
+      github: "https://github.com/mauconig/curriculai"
+    },
+    discordbot: {
+      kicker: "AI-powered Discord community bot",
+      title: "Maubot",
+      lead: "A self-aware Discord bot that learns about communities, tracks relationships, and turns chat data into useful visualizations.",
+      description: "I built a Discord bot that answers questions, learns user traits from conversations, tracks mentions and relationships, creates sociograms, detects communities, summarizes chat, manages reminders, and celebrates birthdays. The system combines event-driven Discord integration, graph storage, LLM workflows, and visualization services.",
+      stack: ["Python", "discord.py", "Neo4j", "OpenAI-compatible APIs", "NetworkX", "Matplotlib"],
+      github: "https://github.com/mauconig/discordbot"
     }
   };
   var lastProjectTrigger = null;
@@ -1300,6 +1380,7 @@ h2{
     lastProjectTrigger = trigger;
     document.getElementById("project-modal-kicker").textContent = data.kicker;
     document.getElementById("project-modal-title").textContent = data.title;
+    document.getElementById("project-modal-badge").hidden = !data.clientProject;
     document.getElementById("project-modal-lead").textContent = data.lead;
     document.getElementById("project-modal-description").textContent = data.description;
     var stack = document.getElementById("project-modal-stack");
@@ -1310,6 +1391,9 @@ h2{
       stack.appendChild(tag);
     });
     document.getElementById("project-modal-github").href = data.github;
+    var website = document.getElementById("project-modal-website");
+    website.hidden = !data.website;
+    if (data.website) website.href = data.website;
     var gallery = document.getElementById("project-gallery");
     gallery.innerHTML = "";
     if (data.gallery) {
