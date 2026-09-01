@@ -870,17 +870,38 @@ h2{
 @media (max-width:1080px){
   .expertise-grid{ grid-template-columns:repeat(2, 1fr); }
   .projects-grid{ grid-template-columns:repeat(2, 1fr); }
+  .project-showcase-grid{ grid-template-columns:repeat(2, 1fr); }
 }
 @media (max-width:880px){
   .container{ padding:0 20px; }
-  .hero-panel{ padding:96px 22px 0; min-height:620px; }
-  .hero-portrait{ left:50%; right:auto; width:min(68vw, 300px); max-height:58%; opacity:1; }
-  .hero-body{ position:relative; left:auto; right:auto; bottom:auto; display:flex; }
-  .hero-body{ display:flex; flex-direction:column; align-items:center; gap:0; }
+  .hero-panel{ padding:96px 22px 36px; min-height:0; }
+  .hero-name{ font-size:clamp(3rem, 12.5vw, 7.5rem); }
+  .hero-portrait{
+    position:relative;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    transform:none;
+    width:min(68vw, 300px);
+    max-height:none;
+    margin:-8px auto 0;
+  }
+  .hero-body{
+    position:relative;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    width:100%;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0;
+  }
   .hero-intro{ max-width:420px; }
   .hero-intro.intro-l{ order:1; margin:34px 0 0; }
   .hero-intro.intro-r{ order:2; margin:14px 0 0; }
-  .hero-terminal{ order:3; margin-top:34px; width:min(86vw, 470px); }
+  .hero-body .hero-terminal{ display:block; order:3; margin-top:34px; width:min(86vw, 470px); }
   .hero-meta{ display:none; }
   .section{ padding:88px 0 0; }
   .section-head{ flex-direction:column; align-items:flex-start; gap:18px; margin-bottom:32px; }
@@ -888,6 +909,7 @@ h2{
   .projects-wrap{ margin-top:88px; }
   .experience-wrap{ margin-top:88px; }
   .experience-head{ flex-direction:column; align-items:flex-start; gap:18px; margin-bottom:36px; }
+  .project-showcase-head{ flex-direction:column; align-items:flex-start; gap:18px; margin-bottom:32px; }
   .experience-item{ grid-template-columns:1fr; gap:8px; padding-bottom:30px; }
   .experience-marker{ display:none; }
   .experience-content{ padding-bottom:24px; }
@@ -896,17 +918,93 @@ h2{
   .footer-inner{ justify-content:center; text-align:center; }
 }
 @media (max-width:640px){
+  section{ scroll-margin-top:72px; }
+  .container{ padding:0 16px; }
+  .nav{
+    top:8px;
+    width:calc(100% - 16px);
+    max-width:none;
+    margin-top:8px;
+    overflow-x:auto;
+    justify-content:flex-start;
+    scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{ display:none; }
+  .nav a{ flex:0 0 auto; padding:8px 13px; font-size:13px; }
+  .hero-panel{
+    margin:8px 8px 0;
+    width:calc(100vw - 16px);
+    border-radius:20px;
+    padding:76px 16px 24px;
+  }
+  .hero-name{
+    font-size:clamp(1.75rem, 8.5vw, 4.5rem);
+    letter-spacing:-0.04em;
+    max-width:100%;
+  }
+  .hero-portrait{ width:min(72vw, 280px); margin:0 auto; }
+  .hero-intro{ width:100%; min-width:0; max-width:100%; font-size:14px; overflow-wrap:anywhere; }
+  .hero-intro.intro-l{ margin-top:28px; }
+  .hero-body .hero-terminal{ width:100%; margin-top:28px; border-radius:16px 16px 0 0; }
+  .term-bar{ padding:10px 13px; }
+  .term-code{ padding:16px 14px 18px; font-size:clamp(9px, 2.45vw, 12px); }
+  .section{ padding-top:72px; }
+  .section-head{ gap:14px; margin-bottom:26px; }
+  h2{ font-size:clamp(1.85rem, 9vw, 2.7rem); }
+  .about-grid{ gap:30px; }
+  .about-copy{ margin-top:24px; gap:14px; }
+  .about-copy p{ font-size:15px; }
+  .profile-card{ padding:24px 20px 22px; border-radius:20px; }
+  .status-row{ align-items:flex-start; }
+  .status-row p{ font-size:14px; }
+  .pc-foot{ align-items:flex-start; flex-direction:column; gap:4px; }
+  .exp-card{ padding:20px 18px 22px; }
+  .exp-card h3{ margin-top:20px; }
+  .projects-wrap,
+  .experience-wrap{ margin:72px 8px 0; }
+  .experience-inner,
+  .projects-inner{ padding:26px 20px 28px; border-radius:20px; }
+  .experience-head{ margin-bottom:30px; }
+  .experience-content h3{ font-size:20px; }
+  .credentials-section{ padding-bottom:72px; }
+  .credentials-grid{ gap:28px; }
+  .credentials-list{ gap:12px; }
+  .credential-card{ padding:20px; }
+  .education-photo{ height:220px; margin-top:24px; }
+  .project-showcase{ margin:0 8px; padding-top:72px; }
+  .project-showcase-inner{ padding:0 16px; }
+  .project-showcase-grid{ grid-template-columns:1fr; gap:12px; }
+  .project-showcase-head{ flex-direction:column; align-items:flex-start; gap:14px; margin-bottom:26px; }
+  .showcase-visual{ height:200px; padding:16px; }
+  .project-badge{ top:24px; left:24px; }
+  .showcase-dashboard{ grid-template-columns:58px 1fr; gap:9px; }
+  .showcase-card-body{ padding:20px; }
+  .showcase-card-body h3{ font-size:21px; }
+  .project-modal{ padding:10px; }
+  .project-modal-panel{
+    max-height:calc(100dvh - 20px);
+    border-radius:18px;
+    padding:52px 18px 24px;
+  }
+  .project-modal-close{ top:12px; right:12px; }
+  .project-modal-title-row{ margin-right:24px; }
+  .project-modal-lead{ font-size:15px; }
+  .project-modal-details{ margin-top:24px; padding-top:22px; }
+  .project-modal-link,
+  .project-modal-link + .project-modal-link{ display:block; margin:14px 0 0; }
+  .project-gallery{ grid-template-columns:1fr; gap:10px; margin-top:22px; }
+  .project-gallery img{ height:180px; }
+  .image-lightbox{ padding:16px; }
+  .image-lightbox-close{ top:12px; right:12px; }
   .expertise-grid{ grid-template-columns:1fr; }
   .projects-grid{ grid-template-columns:1fr; }
   .credentials-list{ grid-template-columns:1fr; }
-  .project-showcase{ padding-top:88px; }
-  .project-showcase-inner{ padding:0 20px; }
-  .project-showcase-head{ flex-direction:column; align-items:flex-start; gap:18px; margin-bottom:32px; }
-  .project-showcase-grid{ grid-template-columns:1fr; }
   .project-modal-details{ grid-template-columns:1fr; gap:22px; }
-  .project-gallery img{ height:180px; }
-  .nav a{ padding:8px 13px; font-size:13px; }
-  .contact{ padding:104px 0 88px; }
+  .contact{ padding:88px 0 72px; }
+  .contact h2{ font-size:clamp(2.15rem, 10.5vw, 3.4rem); }
+  .contact-email{ overflow-wrap:anywhere; font-size:12px; }
+  .footer-inner{ padding:24px 0 30px; }
+  .footer-links{ justify-content:center; flex-wrap:wrap; gap:12px 18px; }
 }
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
