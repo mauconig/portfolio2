@@ -936,16 +936,40 @@ h2{
     width:calc(100vw - 16px);
     border-radius:20px;
     padding:76px 16px 24px;
+    display:grid;
+    grid-template-columns:minmax(0, 1fr);
+    align-items:start;
   }
   .hero-name{
-    font-size:clamp(1.75rem, 8.5vw, 4.5rem);
+    grid-row:1;
+    width:100%;
+    font-size:clamp(1.9rem, 9.5vw, 4.5rem);
     letter-spacing:-0.04em;
     max-width:100%;
   }
-  .hero-portrait{ width:min(72vw, 280px); margin:0 auto; }
-  .hero-intro{ width:100%; min-width:0; max-width:100%; font-size:14px; overflow-wrap:anywhere; }
-  .hero-intro.intro-l{ margin-top:28px; }
-  .hero-body .hero-terminal{ width:100%; margin-top:28px; border-radius:16px 16px 0 0; }
+  .hero-body{ display:contents; }
+  .hero-intro{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    font-size:14px;
+    overflow-wrap:anywhere;
+    justify-self:stretch;
+  }
+  .hero-intro.intro-l{ grid-row:2; margin:28px 0 0; }
+  .hero-intro.intro-r{ grid-row:3; margin:14px 0 0; }
+  .hero-portrait{
+    grid-row:4;
+    justify-self:center;
+    width:min(82vw, 300px);
+    margin:22px auto 0;
+  }
+  .hero-body .hero-terminal{
+    grid-row:5;
+    width:100%;
+    margin-top:28px;
+    border-radius:16px 16px 0 0;
+  }
   .term-bar{ padding:10px 13px; }
   .term-code{ padding:16px 14px 18px; font-size:clamp(9px, 2.45vw, 12px); }
   .section{ padding-top:72px; }
@@ -1454,7 +1478,8 @@ h2{
       lead: "A web application for creating, improving, saving, and exporting professional resumes with AI assistance.",
       description: "I built the resume workflow from landing page and Google authentication through guided editing, AI improvement suggestions, multiple templates, cloud persistence, PDF generation, and export. The application is split into a React frontend and Node.js backend with SQLite storage.",
       stack: ["React", "Vite", "Node.js", "Express", "SQLite", "Groq API"],
-      github: "https://github.com/mauconig/curriculai"
+      github: "https://github.com/mauconig/curriculai",
+      website: "https://curriculai-mauconigs-projects.vercel.app"
     },
     discordbot: {
       kicker: "AI-powered Discord community bot",
