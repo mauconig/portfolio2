@@ -8,6 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem("theme");
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --bg: oklch(0.99 0.003 250);
@@ -80,6 +89,60 @@ h2{
 .btn-primary svg{ width:16px; height:16px; }
 .reveal{ opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease; }
 .reveal.in{ opacity:1; transform:none; }
+
+/* ---------- DARK THEME ---------- */
+:root{ color-scheme:light; }
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg: oklch(0.145 0.015 260);
+  --surface: oklch(0.195 0.018 260);
+  --wash: oklch(0.225 0.04 255);
+  --wash-deep: oklch(0.2 0.05 257);
+  --ink: oklch(0.205 0.02 260);
+  --ink-2: oklch(0.25 0.02 260);
+  --fg: oklch(0.95 0.006 260);
+  --muted: oklch(0.71 0.02 260);
+  --border: oklch(1 0 0 / 0.1);
+  --accent: oklch(0.62 0.19 257);
+  --accent-strong: oklch(0.76 0.13 257);
+  --accent-soft: oklch(0.3 0.07 257);
+}
+[data-theme="dark"] ::selection,
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .project-badge,
+[data-theme="dark"] .project-modal-badge{ color:oklch(1 0 0); }
+[data-theme="dark"] .btn-primary:hover{ background:oklch(0.55 0.21 257); }
+[data-theme="dark"] .nav{ background:oklch(0.195 0.018 260 / 0.86); box-shadow:0 8px 28px oklch(0 0 0 / 0.35); }
+[data-theme="dark"] .nav a:hover,
+[data-theme="dark"] .theme-toggle:hover{ background:oklch(1 0 0 / 0.08); }
+[data-theme="dark"] .nav a.active{ background:var(--paper); color:oklch(0.165 0.02 260); }
+[data-theme="dark"] .hero-panel{ background:linear-gradient(180deg, oklch(0.2 0.03 252) 0%, var(--wash) 55%, var(--wash-deep) 100%); }
+[data-theme="dark"] .about-copy p,
+[data-theme="dark"] .t-quote{ color:oklch(0.82 0.01 260); }
+[data-theme="dark"] .profile-card,
+[data-theme="dark"] .experience-inner,
+[data-theme="dark"] .hero-terminal{ box-shadow:inset 0 0 0 1px var(--border-dark); }
+[data-theme="dark"] .showcase-card:nth-child(2) .showcase-visual{ background:oklch(0.24 0.035 150); }
+[data-theme="dark"] .showcase-card:nth-child(3) .showcase-visual{ background:oklch(0.24 0.035 55); }
+[data-theme="dark"] .project-modal-link:hover{ color:var(--fg); }
+[data-theme="dark"] .project-modal-close:hover{ background:var(--paper); color:oklch(0.165 0.02 260); }
+
+/* ---------- THEME TOGGLE ---------- */
+.theme-toggle{
+  flex:0 0 auto;
+  width:38px; height:38px;
+  margin-left:2px;
+  display:grid; place-items:center;
+  border:0; border-radius:50%;
+  background:none;
+  color:var(--fg);
+  transition:background 0.2s ease;
+}
+.theme-toggle:hover{ background:oklch(0.95 0.008 260); }
+.theme-toggle svg{ width:18px; height:18px; }
+.theme-toggle .icon-sun{ display:none; }
+[data-theme="dark"] .theme-toggle .icon-sun{ display:block; }
+[data-theme="dark"] .theme-toggle .icon-moon{ display:none; }
 
 /* ---------- NAV ---------- */
 .nav{
@@ -1030,6 +1093,10 @@ h2{
   <a href="#trayectoria" data-nav>Experience</a>
   <a href="#proyectos" data-nav>Projects</a>
   <a href="#contacto" data-nav>Contact</a>
+  <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+  </button>
 </nav>
 
 <!-- HERO -->
@@ -1423,6 +1490,23 @@ h2{
 <script>
 (function(){
   "use strict";
+
+  /* Theme toggle */
+  var themeToggle = document.getElementById("theme-toggle");
+  function syncThemeToggle(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeToggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  if (themeToggle) {
+    syncThemeToggle();
+    themeToggle.addEventListener("click", function(){
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch(e) {}
+      syncThemeToggle();
+    });
+  }
 
   /* Project detail modal */
   var projectModal = document.getElementById("project-modal");
