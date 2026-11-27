@@ -452,10 +452,10 @@ h2{
 .experience-marker::before{ content:""; position:absolute; z-index:1; top:6px; left:50%; box-sizing:border-box; width:12px; height:12px; transform:translateX(-50%); border:2px solid var(--accent); border-radius:50%; background:var(--ink); }
 .experience-item:not(:last-child) .experience-marker::after{ content:""; position:absolute; top:12px; bottom:calc(-1 * var(--gap) - 12px); left:50%; width:2px; transform:translateX(-50%); background:var(--border-dark); }
 /* Several roles at one company: tighter spacing, accent line joining their dots */
-.experience-item.is-group-start{ --gap:26px; }
+.experience-item.is-group-start{ --gap:40px; }
 .experience-item.is-group-start .experience-content{ border-bottom:0; padding-bottom:0; }
 .experience-item.is-group-start .experience-marker::after{ background:var(--accent); }
-.experience-item.is-group-next .experience-content{ padding-left:58px; }
+.experience-item.is-group-next .experience-content h3{ margin-top:-1px; }
 .experience-content{ border-bottom:1px solid var(--border-dark); padding-bottom:30px; }
 .experience-item:last-child .experience-content{ border-bottom:0; }
 .experience-content h3{ font-size:22px; line-height:1.2; }
