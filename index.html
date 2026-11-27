@@ -390,9 +390,39 @@ h2{
   border:1px solid var(--border-dark);
   border-radius:999px;
   color:var(--paper);
-  transition:border-color 0.2s ease;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  --mx:50%;
+  --my:50%;
+  transition:border-color 0.25s ease, transform 0.25s ease;
 }
-.chip:hover{ border-color:oklch(1 0 0 / 0.32); }
+/* Cursor spotlight: a glow fill (::before) and a lit border ring (::after) centred on the pointer */
+.chip::before,
+.chip::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  box-sizing:border-box;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 0.25s ease;
+}
+.chip::before{
+  z-index:-1;
+  background:radial-gradient(70px circle at var(--mx) var(--my), oklch(0.62 0.19 257 / 0.35), transparent 70%);
+}
+.chip::after{
+  padding:1px;
+  background:radial-gradient(80px circle at var(--mx) var(--my), oklch(0.85 0.13 257), transparent 75%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.chip:hover{ border-color:oklch(1 0 0 / 0.22); transform:translateY(-1px); }
+.chip:hover::before,
+.chip:hover::after{ opacity:1; }
 .pc-foot{
   margin-top:24px;
   padding-top:18px;
@@ -1090,6 +1120,8 @@ h2{
   html{ scroll-behavior:auto; }
   .reveal{ opacity:1; transform:none; transition:none; }
   .caret, .status-dot{ animation:none; }
+  .chip{ transition:none; }
+  .chip:hover{ transform:none; }
   .hero-panel::before{ display:none; }
   *{ transition-duration:0.01ms !important; }
 }
@@ -1672,8 +1704,8 @@ h2{
   /* Hero cursor spotlight */
   var hero = document.querySelector(".hero-panel");
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function isPointerDevice(e){ return !e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen"; }
   if (hero && !reducedMotion) {
-    function isPointerDevice(e){ return !e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen"; }
     function setSpotlight(e){
       if (!isPointerDevice(e)) return;
       var rect = hero.getBoundingClientRect();
@@ -1686,6 +1718,20 @@ h2{
     hero.addEventListener("pointermove", setSpotlight, { passive:true });
     hero.addEventListener("pointerleave", function(e){
       if (isPointerDevice(e)) hero.classList.remove("cursor-active");
+    });
+  }
+
+  /* Core stack chips: spotlight follows the pointer */
+  if (!reducedMotion) {
+    document.querySelectorAll(".chips").forEach(function(group){
+      group.addEventListener("pointermove", function(e){
+        if (!isPointerDevice(e)) return;
+        var chip = e.target.closest(".chip");
+        if (!chip) return;
+        var rect = chip.getBoundingClientRect();
+        chip.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        chip.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      }, { passive:true });
     });
   }
 
