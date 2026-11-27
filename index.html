@@ -458,6 +458,17 @@ h2{
 .experience-logo{ flex:none; width:44px; height:44px; border-radius:10px; background:#fff; padding:7px; display:grid; place-items:center; overflow:hidden; }
 .experience-logo img{ width:100%; height:100%; object-fit:contain; display:block; }
 .experience-logo.is-fill{ padding:0; background:none; outline:1px solid oklch(1 0 0 / .14); outline-offset:-1px; }
+.experience-points{ list-style:none; display:grid; gap:8px; max-width:640px; }
+.experience-points li{ position:relative; padding-left:18px; color:var(--muted-dark); font-size:14px; line-height:1.6; }
+.experience-points li::before{ content:""; position:absolute; left:0; top:.75em; width:8px; height:2px; background:var(--accent); }
+.experience-roles{ list-style:none; margin-top:18px; padding-left:22px; position:relative; display:grid; gap:24px; }
+.experience-roles::before{ content:""; position:absolute; left:4px; top:10px; bottom:10px; width:2px; border-radius:2px; background:linear-gradient(180deg, var(--accent), var(--border-dark)); }
+.experience-subrole{ position:relative; }
+.experience-subrole::before{ content:""; position:absolute; left:-22px; top:7px; width:10px; height:10px; border-radius:50%; background:var(--ink); border:2px solid var(--muted-dark); }
+.experience-subrole.is-current::before{ border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 4px oklch(0.55 0.21 257 / .2); }
+.experience-subrole-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:10px; }
+.experience-subrole-head h4{ font-size:17px; line-height:1.3; color:var(--paper); }
+.experience-subrole-head span{ font-family:var(--font-mono); font-size:11px; color:var(--muted-dark); letter-spacing:.02em; }
 .experience-content > p:last-child{ color:var(--muted-dark); font-size:14px; line-height:1.65; max-width:620px; }
 .credentials-section{ padding-bottom:118px; }
 .credentials-grid{ display:grid; grid-template-columns:.8fr 1.2fr; gap:64px; align-items:start; }
@@ -1255,27 +1266,27 @@ h2{
       <article class="experience-item reveal" data-od-id="experience-buildvision">
         <div class="experience-date">November 2026 — Present</div>
         <div class="experience-marker"></div>
-        <div class="experience-content"><div class="experience-role"><span class="experience-logo is-fill"><img src="logos/buildvision.png" alt="BuildVision AI logo" width="44" height="44" loading="lazy"></span><div><h3>Full Stack Engineer</h3><p class="experience-company">BuildVision AI</p></div></div><p>Designing and developing end-to-end web applications, from responsive interfaces to backend services and data persistence.</p></div>
+        <div class="experience-content"><div class="experience-role"><span class="experience-logo is-fill"><img src="logos/buildvision.png" alt="BuildVision AI logo" width="44" height="44" loading="lazy"></span><div><h3>Full Stack Engineer</h3><p class="experience-company">BuildVision AI · Asunción</p></div></div><ul class="experience-points"><li>Designed and developed end-to-end web applications, from responsive interfaces to backend services and data persistence.</li></ul></div>
       </article>
       <article class="experience-item reveal" data-od-id="experience-ey" style="transition-delay:0.06s">
         <div class="experience-date">September 2025 — November 2026</div>
         <div class="experience-marker"></div>
-        <div class="experience-content"><div class="experience-role"><span class="experience-logo"><img src="logos/ey.svg" alt="EY logo" width="44" height="44" loading="lazy"></span><div><h3>IT Consultant Staff</h3><p class="experience-company">EY</p></div></div><p>Integrated third-party services and APIs with existing systems, implemented and maintained user interfaces and backend services with a focus on security, performance, and scalability, and worked with technical teams and stakeholders to analyze incidents and prioritize improvements.</p></div>
+        <div class="experience-content"><div class="experience-role"><span class="experience-logo"><img src="logos/ey.svg" alt="EY logo" width="44" height="44" loading="lazy"></span><div><h3>IT Consultant Staff</h3><p class="experience-company">EY</p></div></div><ul class="experience-points"><li>Integrated third-party services and APIs with existing systems, ensuring interoperability and reliable data exchange.</li><li>Implemented and maintained user interfaces and backend services, applying security, performance, and scalability best practices.</li><li>Collaborated with technical teams and stakeholders to analyze incidents, prioritize improvements, and deliver solutions within agreed deadlines.</li></ul></div>
       </article>
       <article class="experience-item reveal" data-od-id="experience-freelancers" style="transition-delay:0.12s">
         <div class="experience-date">June 2025 — September 2025</div>
         <div class="experience-marker"></div>
-        <div class="experience-content"><div class="experience-role"><span class="experience-logo is-fill"><img src="logos/freelancers.svg" alt="Freelancers del Paraguay S.A. logo" width="44" height="44" loading="lazy"></span><div><h3>Full-stack Developer</h3><p class="experience-company">Freelancers del Paraguay S.A.</p></div></div><p>Fullstack development across frontend and backend applications, collaborating to turn requirements into working software.</p></div>
+        <div class="experience-content"><div class="experience-role"><span class="experience-logo is-fill"><img src="logos/freelancers.svg" alt="Freelancers del Paraguay S.A. logo" width="44" height="44" loading="lazy"></span><div><h3>Full-stack Developer</h3><p class="experience-company">Freelancers del Paraguay S.A.</p></div></div><ul class="experience-points"><li>Fullstack development across frontend and backend applications, collaborating to turn requirements into working software.</li></ul></div>
       </article>
-      <article class="experience-item reveal" data-od-id="experience-itti-engineer" style="transition-delay:0.18s">
-        <div class="experience-date">November 2023 — July 2025</div>
+      <article class="experience-item reveal" data-od-id="experience-itti" style="transition-delay:0.18s">
+        <div class="experience-date">August 2023 — July 2025</div>
         <div class="experience-marker"></div>
-        <div class="experience-content"><div class="experience-role"><span class="experience-logo"><img src="logos/itti.svg" alt="ITTI Digital logo" width="44" height="44" loading="lazy"></span><div><h3>Software Engineer</h3><p class="experience-company">ITTI Digital</p></div></div><p>Implemented REST APIs and integration services connecting applications with databases and external platforms, automated unit and integration tests, and contributed to architecture design, code review, and development standards within agile teams.</p></div>
-      </article>
-      <article class="experience-item reveal" data-od-id="experience-itti-intern" style="transition-delay:0.24s">
-        <div class="experience-date">August 2023 — November 2023</div>
-        <div class="experience-marker"></div>
-        <div class="experience-content"><div class="experience-role"><span class="experience-logo"><img src="logos/itti.svg" alt="ITTI Digital logo" width="44" height="44" loading="lazy"></span><div><h3>Student Intern</h3><p class="experience-company">ITTI Digital</p></div></div><p>Worked in QA Testing, performing functional and automation tests for high-demand websites. Developed skills in Postman automation testing and teamwork while growing as a computer science engineer.</p></div>
+        <div class="experience-content"><div class="experience-role"><span class="experience-logo"><img src="logos/itti.svg" alt="ITTI Digital logo" width="44" height="44" loading="lazy"></span><div><h3>ITTI Digital</h3><p class="experience-company">2 roles · Intern to Software Engineer</p></div></div>
+          <ol class="experience-roles">
+            <li class="experience-subrole is-current"><div class="experience-subrole-head"><h4>Software Engineer</h4><span>Nov 2023 — Jul 2025</span></div><ul class="experience-points"><li>Implemented REST APIs and integration services to connect applications with databases and external platforms.</li><li>Automated unit and integration tests, and fixed defects to improve the quality of delivered software.</li><li>Collaborated on architecture design, code review, and the definition of development standards within agile teams.</li></ul></li>
+            <li class="experience-subrole"><div class="experience-subrole-head"><h4>Student Intern</h4><span>Aug 2023 — Nov 2023</span></div><ul class="experience-points"><li>Collaborated on integrating external APIs and validating data exchange between services and existing systems.</li></ul></li>
+          </ol>
+        </div>
       </article>
     </div>
   </div>
